@@ -1,0 +1,58 @@
+﻿pipeline {
+    agent any
+
+    environment {
+        IMAGE_NAME = 'elevate-labs-task-02:latest'
+        CONTAINER_NAME = 'elevate-labs-task-02'
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                echo 'Checking out source code...'
+                checkout scm
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Building Docker image...'
+                dir('task-01-cicd-pipeline') {
+                    sh 'docker build -t ${IMAGE_NAME} .'
+                }
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Running application tests...'
+                dir('task-01-cicd-pipeline') {
+                    sh 'npm ci'
+                    sh 'npm test'
+                }
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploying application container...'
+                sh '''
+                    docker rm -f ${CONTAINER_NAME} || true
+                    docker run -d \
+                      --name ${CONTAINER_NAME} \
+                      -p 3001:3000 \
+                      ${IMAGE_NAME}
+                '''
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Jenkins CI/CD Pipeline completed successfully!'
+        }
+        failure {
+            echo 'Jenkins CI/CD Pipeline failed. Check the console output.'
+        }
+    }
+}
