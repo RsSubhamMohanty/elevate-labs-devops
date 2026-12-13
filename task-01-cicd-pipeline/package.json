@@ -1,0 +1,27 @@
+{
+  "name": "task-01-cicd-pipeline",
+  "version": "1.0.0",
+  "description": "Node.js demo application with automated CI/CD using GitHub Actions and Docker",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "jest --runInBand",
+    "test:watch": "jest --watch"
+  },
+  "keywords": [
+    "devops",
+    "nodejs",
+    "docker",
+    "github-actions",
+    "cicd"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2",
+    "supertest": "^7.3.2"
+  }
+}
