@@ -1,0 +1,2 @@
+﻿CONTAINER ID   IMAGE          COMMAND                  CREATED         STATUS         PORTS                  NAMES
+699d05602726   de707b1306d4   "/docker-entrypoint.ΓÇª"   5 minutes ago   Up 5 minutes   0.0.0.0:8081->80/tcp   terraform-nginx-task3
