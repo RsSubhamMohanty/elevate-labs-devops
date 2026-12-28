@@ -23,7 +23,7 @@ Deploy a responsive static website using GitHub Pages.
 ## Deployment
 The website will be published using GitHub Pages.
 
-**Live Website:** [Add your published website URL here]
+**Live Website:** https://rssubhammohanty.github.io/elevate-labs-devops/
 
 **GitHub Repository:** [Elevate Labs DevOps Internship](https://github.com/RsSubhamMohanty/elevate-labs-devops)
 
